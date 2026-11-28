@@ -1,14 +1,12 @@
 services:
-  site:
-    build:
-      context: .
-      dockerfile: Dockerfile
+  nginx:
+    image: nginx:1.31.10
     restart: unless-stopped
     volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # - ./resources:/var/www/html/resources:ro
+      # - ./files:/var/www/html/files:ro
       - ./:/var/www/html/:cached
-    environment:
-      DANIEL_WEBSITE_STAGING: "${DANIEL_WEBSITE_STAGING}"
-      DEPLOYMENT_HOST_NAME: "${DEPLOYMENT_HOST_NAME}"
     labels:
       - traefik.enable=true
       # For primary domain name
@@ -27,7 +25,25 @@ services:
       - traefik.http.middlewares.www_redirect_${COMPOSE_PROJECT_NAME}.redirectregex.replacement=https://$${1}
       - traefik.http.middlewares.www_redirect_${COMPOSE_PROJECT_NAME}.redirectregex.permanent=true
     networks:
-      - my-traefik-net
+      # - my-traefik-net
+      - internal
+    depends_on:
+      - site
+
+  site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./:/var/www/html/:cached
+    environment:
+      DANIEL_WEBSITE_STAGING: "${DANIEL_WEBSITE_STAGING}"
+      DEPLOYMENT_HOST_NAME: "${DEPLOYMENT_HOST_NAME}"
+    networks:
+      - internal
+    expose:
+      - ":9000"
 
   matomo-db:
     image: mysql:8.4
@@ -70,6 +86,7 @@ services:
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-matomo.middlewares=${COMPOSE_PROJECT_NAME}-matomo-stripprefix,${COMPOSE_PROJECT_NAME}-matomo-headers
 
 networks:
+  internal:
   # Created by the website-traefik deployment
-  my-traefik-net:
-    external: true
+  # my-traefik-net:
+  #   external: true

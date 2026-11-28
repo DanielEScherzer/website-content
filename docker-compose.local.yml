@@ -1,7 +1,13 @@
 services:
-  site:
+  nginx:
     ports:
       - "80:80"
-    networks: !reset []
+    # networks: !override
+    #   - internal
 
-networks: !reset []
+#   site:
+#     networks: !override
+#       - internal
+
+# networks: !override
+#   internal:
