@@ -1,7 +1,4 @@
 ---
-extensions:
-  footnotes: true
-  toc: true
 tags: ["php"]
 title: "PHP2Shell: Thoughts on Security Pre-Release Announcements"
 ---
@@ -14,13 +11,13 @@ which was not previously part of the release process. They also issued
 [a security pre-release announcement][announce-nov] a few weeks later for the
 next round of security releases.
 
-If this is going to be part of the standard security reease process going
+If this is going to be part of the standard security release process going
 forward, I figured I should document my thoughts.
 
 ## Status Quo Ante
 
 Before PHP2Shell, the procedure for the initial public disclosure of security
-issues involved much less fanfair. On Tuesday when building a stable release,
+issues involved much less fanfare. On Tuesday, when preparing a stable release,
 the security fixes are included in the tagged version; at that point, the
 code changes for the security issues are made public in the release branches
 and tags, and included in the tarballs.
@@ -38,9 +35,8 @@ made public until the actual release announcement; see
 
 But, before the release announcement, there was a pre-release announcement
 giving people a heads-up. Before the actual fixes were made public, people knew
-that there was going to be *some* kind of security issue disclosed and addressed
-in the next release. Those pre-release announcements are what I want to talk
-about today.
+that the next release would address *some* kind of security issue. Those
+pre-release announcements are what I want to talk about today.
 
 Note that this entire discussion is based on the assumption that, moving
 forward, the code for PHP security releases is not going to be public until the
@@ -77,10 +73,12 @@ quickly targets are unlikely to have fixed the issues.
 
 That said, attackers are not the only ones who can take advantage of early
 notifications of a security release. System administrators can adjust their
-schedules to plan on updating to the newest patch version of PHP immediately.
+schedules to plan to update to the newest patch version of PHP immediately.
 Depending on how long these upgrades take and when the system packages are
-available on their systems, upgrades might only require a minute or two once a
-new release is announced.
+available on their systems, upgrades might take anywhere from a few minutes to
+a few hours once a new release is announced. A warning ahead of time provides
+an opportunity to prepare for and plan on doing the upgrade once it is released,
+rather than scrambling.
 
 Those building PHP from source might require a few extra minutes to rebuild
 their deployments, but even that shouldn't add too much overhead - I frequently
@@ -98,8 +96,12 @@ are affected. Similarly, a remote code execution vulnerability is fundamentally
 different from a denial of service issue
 (e.g. [GHSA-mmf9-xm3v-hg2x][GHSA-mmf9-xm3v-hg2x] or
 [GHSA-rgrp-mwpx-f6rm][GHSA-rgrp-mwpx-f6rm]). The former renders a site insecure,
-the latter just reduces uptime and abuses server resources. Yes, it is a
-security issue, but not one that needs to be addressed as urgently.
+the latter primarily affects availability and abuses server resources. Yes, it
+is a security issue, but not one that needs to be addressed as urgently.
+Downtime, especially for critical services, is a problem, but the immediate
+threat is mitigated once the upgrade is performed. With a remote code execution
+vulnerability, however, an attacker could have already compromised the server,
+a compromise that could presist well after the initial issue is patched.
 
 ## My View
 
@@ -111,10 +113,10 @@ with the choice of giving advanced notice to everyone, or to no one.
 Generally, I would prefer that we give pre-release security announcements with
 some level of detail (whether the default configuration of PHP is affected,
 whether optional extensions are required, severity) at least a day or two before
-the release. Otherwise, system administrators may be caught flat footed.
+the release. Otherwise, system administrators may be caught flat-footed.
 
-That said, this change isn't something that I can decide unilaterally. I am a
-release manager, but I am not the only release manager, nor am I a part of PHP's
+That said, this change isn't a decision I can make unilaterally. I am a release
+manager, but I am not the only release manager, nor am I a part of PHP's
 security team. We'll see what others think.
 
 [blog-timeline]: ./20261022-php2shell-timeline
