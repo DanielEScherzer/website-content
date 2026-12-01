@@ -1,5 +1,5 @@
 ---
-tags: ["php"]
+tags: ["php", "php-rm"]
 title: "PHP2Shell: Thoughts on Security Pre-Release Announcements"
 ---
 
