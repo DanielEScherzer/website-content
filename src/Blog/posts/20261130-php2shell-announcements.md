@@ -119,9 +119,9 @@ That said, this change isn't a decision I can make unilaterally. I am a release
 manager, but I am not the only release manager, nor am I a part of PHP's
 security team. We'll see what others think.
 
-[blog-timeline]: ./20261022-php2shell-timeline
 [announce-oct]: https://www.php.net/archive/2026.php#2026-10-20-1
 [announce-nov]: https://www.php.net/archive/2026.php#2026-11-18-1
+[blog-timeline]: ./20261022-php2shell-timeline
 [GHSA-7qg2-v9fj-4mwv]: https://github.com/php/php-src/security/advisories/GHSA-7qg2-v9fj-4mwv
 [GHSA-mmf9-xm3v-hg2x]: https://github.com/php/php-src/security/advisories/GHSA-mmf9-xm3v-hg2x
 [GHSA-rgrp-mwpx-f6rm]: https://github.com/php/php-src/security/advisories/GHSA-rgrp-mwpx-f6rm
