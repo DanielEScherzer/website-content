@@ -226,6 +226,44 @@ class OpenSourcePage extends BasePage {
 		],
 	];
 
+	private const RUST_CRATES = [
+		'rsphp' => [
+			'name' => 'rsphp',
+			'link' => 'https://crates.io/crates/rsphp',
+			'desc' => 'Utilities to support PHP extensions written in Rust',
+		],
+		'rsphp-build-tools' => [
+			'name' => 'rsphp-build-tools',
+			'link' => 'https://crates.io/crates/rsphp-build-tools',
+			'desc' => 'Tools to support building FFI bindings for PHP\'s Zend engine',
+		],
+		'rsphp-macros-c' => [
+			'name' => 'rsphp-macros-c',
+			'link' => 'https://crates.io/crates/rsphp-macros-c',
+			'desc' => 'Rust macros to correspond to PHP\'s C macros',
+		],
+		'rsphp-macros-rs' => [
+			'name' => 'rsphp-macros-rs',
+			'link' => 'https://crates.io/crates/rsphp-macros-rs',
+			'desc' => 'Rust macros to do not correspond to PHP\'s C macros',
+		],
+		'rsphp-stub-parser' => [
+			'name' => 'rsphp-stub-parser',
+			'link' => 'https://crates.io/crates/rsphp-stub-parser',
+			'desc' => 'Library for parsing PHP stub files and generating argument information',
+		],
+		'rsphp-stub-parser-cli' => [
+			'name' => 'rsphp-stub-parser-cli',
+			'link' => 'https://crates.io/crates/rsphp-stub-parser-cli',
+			'desc' => 'Command line interface for parsing PHP stubs and generating argument information',
+		],
+		'rsphp-sys' => [
+			'name' => 'rsphp-sys',
+			'link' => 'https://crates.io/crates/rsphp-sys',
+			'desc' => 'FFI bindings for PHP',
+		],
+	];
+
 	public function __construct() {
 		parent::__construct();
 		$this->head->append(
@@ -256,6 +294,7 @@ class OpenSourcePage extends BasePage {
 		);
 		$this->addTalksSection();
 		$this->addPHPSection();
+		$this->addRustSection();
 		$this->addPackagesSection();
 		$this->addWebsiteSection();
 	}
@@ -344,16 +383,7 @@ END,
 	}
 
 	private function addPHPSection(): void {
-		$makeLink = static fn ( $href, $text ) => FluentHTML::make(
-			'a',
-			[
-				'href' => $href,
-				'target' => '_blank',
-				'class' => 'external-link',
-			],
-			$text
-		);
-		$reflectionLink = $makeLink(
+		$reflectionLink = self::makeLink(
 			'https://www.php.net/manual/en/book.reflection.php',
 			'Reflection extension'
 		);
@@ -422,7 +452,7 @@ END
 				[],
 				[
 					$details['date'] . ': ',
-					$makeLink( $details['link'], $details['name'] ),
+					self::makeLink( $details['link'], $details['name'] ),
 					' - ',
 					$details['desc'],
 					' (',
@@ -435,42 +465,81 @@ END
 		$this->contentWrapper->append( $list );
 	}
 
-	private function addPackagesSection(): void {
-		$makeLink = static fn ( $href, $text ) => FluentHTML::make(
+	private function addRustSection(): void {
+		$referenceLink = self::makeLink( 'https://doc.rust-lang.org/reference/', 'Rust Reference' );
+		$thanksLink = self::makeLink( 'https://thanks.rust-lang.org/', 'thanks.rust-lang.org' );
+		$git2Link = self::makeLink( 'https://crates.io/crates/git2', 'git2 crate' );
+		$blogLink = FluentHTML::make(
 			'a',
-			[
-				'href' => $href,
-				'target' => '_blank',
-				'class' => 'external-link',
-			],
-			$text
+			[ 'href' => '/Blog/20261204-rust-team' ],
+			'blog post'
 		);
+		// First Rust PR: https://github.com/rust-lang/reference/pull/2105
+		// Ignoring rust-lang/blog.rust-lang.org#1714 and
+		// rust-lang/this-week-in-rust#7162 since those are typo fixes in blogs
+		$this->contentWrapper->append(
+			FluentHTML::make( 'h3', [ 'class' => 'subsection-header' ], 'Rust' ),
+			FluentHTML::make(
+				'p',
+				[],
+				[
+					<<<END
+I started contributing to the Rust Project in December 2025, working primarily
+on improving the 
+END,
+					$referenceLink,
+					', the ',
+					$thanksLink,
+					' tooling, and the ',
+					$git2Link,
+					<<<END
+. In December of 2026, I officially became a part of the Rust Project as an
+inaugural member of the "Reference contributors" team (
+END,
+					$blogLink,
+					').',
+				]
+			),
+		);
+	}
+
+	private function addPackagesSection(): void {
 		$this->contentWrapper->append(
 			FluentHTML::make( 'h3', [ 'class' => 'subsection-header' ], 'Packages' ),
 			FluentHTML::make(
 				'p',
 				[],
 				<<<END
-I also wrote multiple open-source PHP packages - though some are currently
-primarily used by me, I am a firm supporter of open-source code and figured that
-they might be useful to others. The packages that I have created so far are:
+I have also written multiple open-source PHP and Rust packages - though some are
+currently primarily used by me, I am a firm supporter of open-source code and
+figured that they might be useful to others. The packages that I have created
+so far are:
 END,
 			),
 		);
-		$list = FluentHTML::fromTag( 'ul' );
+		$makeItem = static fn ( $details ) => FluentHTML::make(
+			'li',
+			[],
+			[
+				self::makeLink( $details['link'], $details['name'] ),
+				' - ',
+				$details['desc'],
+			]
+		);
+		$phpList = FluentHTML::fromTag( 'ul' );
 		foreach ( self::PHP_PACKAGES as $details ) {
-			$item = FluentHTML::make(
-				'li',
-				[],
-				[
-					$makeLink( $details['link'], $details['name'] ),
-					' - ',
-					$details['desc'],
-				]
-			);
-			$list->append( $item );
+			$phpList->append( $makeItem( $details ) );
 		}
-		$this->contentWrapper->append( $list );
+		$rustList = FluentHTML::fromTag( 'ul' );
+		foreach ( self::RUST_CRATES as $details ) {
+			$rustList->append( $makeItem( $details ) );
+		}
+		$this->contentWrapper->append(
+			FluentHTML::make( 'h4', [ 'class' => 'subsection-header' ], 'PHP Packages' ),
+			$phpList,
+			FluentHTML::make( 'h4', [ 'class' => 'subsection-header' ], 'Rust crates' ),
+			$rustList,
+		);
 	}
 
 	private function addWebsiteSection(): void {
@@ -485,18 +554,22 @@ The source code for my website is also public, in case the code is useful to
 others. The actual text about me is probably not going to be relevant, but my
 setup, configuration, and style pages may be useful. See the code 
 END,
-					FluentHTML::make(
-						'a',
-						[
-							'href' => 'https://github.com/DanielEScherzer/website-content',
-							'target' => '_blank',
-							'class' => 'external-link',
-						],
-						'here'
-					),
+					self::makeLink( 'https://github.com/DanielEScherzer/website-content', 'here' ),
 					'.',
 				]
 			),
+		);
+	}
+
+	private static function makeLink( string $href, string $text ): FluentHTML {
+		return FluentHTML::make(
+			'a',
+			[
+				'href' => $href,
+				'target' => '_blank',
+				'class' => 'external-link',
+			],
+			$text
 		);
 	}
 
