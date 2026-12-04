@@ -45,7 +45,7 @@ class LandingPage extends BasePage {
 				[],
 				<<<END
 Welcome to Daniel Scherzer's personal website. I am a software engineer with
-experience working in PHP, JavaScript, Python, C, Rust, and other languages.
+experience working in PHP, C, Rust, JavaScript, Python, and other languages.
 END
 			),
 			FluentHTML::make(
@@ -77,10 +77,12 @@ END,
 				[],
 				[
 					<<<END
-In my free time, I contribute to various open-source projects, most notably as
-a release manager for PHP 8.5 (where I am one of two "rookie" release managers)
-and for PHP 8.6 (where I am the "veteran" release manager). I also contribute to
-PHP as a developer, and as the maintainer of the built-in Reflection extension.
+In my free time, I contribute to various open-source projects including PHP and
+Rust. I serve as a release manager for PHP 8.5 (where I am one of two "rookie"
+release managers) and for PHP 8.6 (where I am the "veteran" release manager).
+I also contribute to PHP as a developer, and as the maintainer of the built-in
+Reflection extension. I am a part of Rust's "Reference contributors" team, and
+also contribute to other parts of the Rust project.
 END,
 				]
 			),

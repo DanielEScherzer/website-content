@@ -3,9 +3,14 @@
   <channel>
     <title>Daniel Scherzer's Blog</title>
     <description>Entries from Daniel Scherzer' personal blog</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
     <generator>https://github.com/DanielEScherzer/website-content</generator>
     <link>https://scherzer.dev/Blog</link>
+    <item>
+      <title>Joining the Rust Team</title>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <link>https://scherzer.dev/Blog/20261204-rust-team</link>
+    </item>
     <item>
       <title>PHP2Shell: Thoughts on Security Pre-Release Announcements</title>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
